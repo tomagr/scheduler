@@ -47,7 +47,7 @@ ${weekday_entries}    </array>
 </plist>
 EOF
 
-  launchctl load "$plist"
+  launchctl bootstrap "gui/$(id -u)" "$plist"
   echo "Loaded $label"
 done
 

@@ -5,9 +5,10 @@ AGENTS_DIR="$HOME/Library/LaunchAgents"
 
 for plist in "$AGENTS_DIR"/com.work-nudge.*.plist; do
   [ -f "$plist" ] || continue
-  launchctl unload "$plist"
+  label="$(basename "$plist" .plist)"
+  launchctl bootout "gui/$(id -u)/$label" 2>/dev/null
   rm "$plist"
-  echo "Removed $(basename "$plist")"
+  echo "Removed $label"
 done
 
 echo "work-nudge uninstalled."
