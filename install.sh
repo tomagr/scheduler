@@ -47,6 +47,8 @@ ${weekday_entries}    </array>
 </plist>
 EOF
 
+  # Remove existing job if already loaded, then load the new one
+  launchctl bootout "gui/$(id -u)/$label" 2>/dev/null
   launchctl bootstrap "gui/$(id -u)" "$plist"
   echo "Loaded $label"
 done
